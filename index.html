@@ -377,6 +377,30 @@ a{color:inherit}
 
 @media (prefers-reduced-motion: reduce){ *{transition:none !important} }
 </style>
+<script>
+/* GoatCounter: 페이지뷰 경로·제목을 유입 태그(?to=...)로 구분 */
+window.goatcounter = window.goatcounter || {};
+(function(){
+  var BASE = '/monnani1019/';
+  function getTo(){
+    var m = location.search.match(/[?&]to=([^&]*)/);
+    if (!m) return '';
+    var v = '';
+    try { v = decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch(e) { return ''; }
+    v = v.trim();
+    return /^[A-Za-z0-9._-]{1,24}$/.test(v) ? v : '';
+  }
+  window.__gcTo = getTo();
+  window.goatcounter.path = function(){
+    return BASE + (window.__gcTo ? '?to=' + encodeURIComponent(window.__gcTo) : '');
+  };
+  window.goatcounter.title = function(t){
+    if (window.__gcTo && t === document.title) return t + ' · to=' + window.__gcTo;
+    return t;
+  };
+})();
+</script>
+<script id="gc-count" data-goatcounter="https://monnani1019.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -1048,6 +1072,28 @@ a{color:inherit}
   var RAW = DATA.items;
   var FAV_PREFIX = 'vvfav:';
   var $ = function(id){ return document.getElementById(id); };
+  // ── GoatCounter 이벤트 추적 ────────────────────────────
+  // count.js는 async로 불리므로, 아직 로드되지 않았으면 큐에 쌓았다가 로드되면 보낸다.
+  var GC_QUEUE = [];
+  var GC_TABS = { tweet: '트윗 탭', hq: '고화질 탭', video: '영상 탭', preview: '프리뷰 탭' };
+  var ITEM_BY_ID = {};
+  function gcReady(){ return !!(window.goatcounter && typeof window.goatcounter.count === 'function'); }
+  function gcFlush(){
+    if (!gcReady()) return;
+    while (GC_QUEUE.length){ var fn = GC_QUEUE.shift(); try { fn(); } catch(e){} }
+  }
+  function gcEvent(path, title){
+    var send = function(){ window.goatcounter.count({ path: path, title: title || '', event: true }); };
+    if (gcReady()) send(); else GC_QUEUE.push(send);
+  }
+  function gcItemTitle(it){
+    if (!it) return '';
+    var d = it.k.y + '-' + it.k.m + '-' + it.k.d;
+    var t = (it.text || '').replace(/#[^\s#]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (t.length > 40) t = t.slice(0, 40).trim() + '…';
+    if (!t) t = it.hasVideo ? '영상' : (it.hasPhoto ? '사진' : '게시물');
+    return d + ' ' + t;
+  }
   // 아카이브에 직접 담아 바로 재생하는 영상 (축소 인코딩한 로컬 mp4)
   var LIVE_VIDEOS = {
     '2135968214756790698': { src: 'assets/v_2135968214756790698.mp4', poster: 'assets/v_2135968214756790698.jpg' },
@@ -1105,6 +1151,7 @@ a{color:inherit}
   });
   // newest first baseline
   items.sort(function(a,b){ return b.ms - a.ms; });
+  items.forEach(function(it){ ITEM_BY_ID[String(it.id)] = it; });
 
   // ── localStorage favorites (one key per post) ──
   var favs = {};
@@ -1236,6 +1283,7 @@ a{color:inherit}
   tabs.forEach(function(t){
     t.addEventListener('click', function(){
       S.type = t.dataset.type;
+      gcEvent('tab/' + t.dataset.type, GC_TABS[t.dataset.type] || (t.dataset.type + ' 탭'));
       tabs.forEach(function(x){ x.setAttribute('aria-selected', String(x === t)); });
       buildMonthRow(); buildDayRow();
       render();
@@ -1647,6 +1695,7 @@ a{color:inherit}
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
     paintModal();
+    gcEvent('open/' + it.id, gcItemTitle(it));
   }
   function closeModal(){
     clearModalLinks();
@@ -1781,6 +1830,7 @@ a{color:inherit}
     if (!modalItem) return;
     var url = modalMainNode ? modalMainNode.getAttribute('href') : '';
     if (!url) return;
+    gcEvent('copy/' + modalItem.id, gcItemTitle(modalItem));
     copyText(url, function(ok){
       showToast(ok ? '링크 복사했어요!' : '복사가 안 됐어요. 길게 눌러 복사해 주세요.');
     });
@@ -1810,6 +1860,42 @@ a{color:inherit}
     else if (e.key === 'ArrowRight') stepModal(1);
     else if (e.key === 'ArrowLeft') stepModal(-1);
   });
+
+  // ── GoatCounter: 로드/유입/위임 이벤트 ────────────────────────────
+  (function(){
+    var s = document.getElementById('gc-count');
+    if (s) s.addEventListener('load', gcFlush);
+    if (gcReady()) gcFlush();
+    var to = window.__gcTo;
+    if (to) gcEvent('ref/' + to, '유입: ' + to);
+  })();
+  // X 원문 링크(X에서 보기 / X에서 영상 보기 / 인용된 게시물 보기) 클릭
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a.xlink') : null;
+    if (!a) return;
+    var sid = a.getAttribute('data-sid'), qid = a.getAttribute('data-qid');
+    var id = sid || qid;
+    if (!id) return;
+    var it = ITEM_BY_ID[String(id)];
+    var title = it ? gcItemTitle(it) : (qid ? '인용된 게시물 보기' : '');
+    gcEvent('xlink/' + id, title);
+  }, true);
+  // 바로 재생되는 인라인 영상(로컬 mp4)의 재생 시작
+  var gcPlayed = {};
+  document.addEventListener('play', function(e){
+    var v = e.target;
+    if (!v || v.tagName !== 'VIDEO') return;
+    var id = null;
+    if (modalItem && !modal.hidden && v.closest && v.closest('#mMedia')) id = modalItem.id;
+    else {
+      var holder = v.closest ? v.closest('[data-id]') : null;
+      if (holder) id = holder.dataset.id;
+    }
+    if (!id || !LIVE_VIDEOS[String(id)] || gcPlayed[id]) return;
+    gcPlayed[id] = true;
+    var it = ITEM_BY_ID[String(id)];
+    gcEvent('play/' + id, it ? gcItemTitle(it) : '');
+  }, true);
 
   render();
 })();
