@@ -113,6 +113,34 @@ a{color:inherit}
 .tab[aria-selected="true"] i{color:var(--on-key);opacity:.8}
 .tab:active{transform:scale(.97)}
 
+/* ── 🎁 유튜브 탭 ─────────────────────── */
+.ytWrap{display:block}
+.ytHead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--card);border-radius:var(--r);padding:12px 14px;margin-bottom:14px}
+.ytHead .ytCh{font-size:14.5px;font-weight:700;min-width:0}
+.ytHead .ytCh i{font-style:normal;font-family:'Barlow Condensed', Pretendard, sans-serif;color:var(--quiet);font-weight:600;font-size:14.5px;margin-left:4px;letter-spacing:.02em}
+.ytChLink{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 14px;border-radius:999px;background:var(--key);color:var(--on-key);font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+.ytChLink:active{transform:scale(.97)}
+.ytSec{margin-bottom:20px}
+.ytSecH{display:flex;align-items:baseline;gap:6px;margin:0 2px 9px;font-size:15.5px;font-weight:700;letter-spacing:.01em}
+.ytSecH i{font-style:normal;font-family:'Barlow Condensed', Pretendard, sans-serif;font-size:14px;font-weight:600;color:var(--quiet)}
+.ytGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:620px){ .ytGrid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (min-width:900px){ .ytGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px} }
+@media (min-width:1120px){ .ytGrid{grid-template-columns:repeat(5,minmax(0,1fr))} }
+.ytCard{background:var(--card);border-radius:var(--r-sm);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.ytThumb{position:relative;display:block;width:100%;background:var(--fill);overflow:hidden}
+.ytThumb img{display:block;width:100%;height:auto}
+.ytCard.video .ytThumb img{aspect-ratio:16/9;object-fit:cover}
+.ytCard.short .ytThumb img{aspect-ratio:9/16;object-fit:cover}
+.ytPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:rgb(10 12 28 / .62);color:#fff;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.ytPlay svg{width:19px;height:19px;margin-left:3px}
+.ytDur{position:absolute;right:6px;bottom:6px;padding:2px 7px;border-radius:999px;background:rgb(10 12 28 / .78);color:#fff;font-size:11.5px;font-weight:700;font-family:'Barlow Condensed', Pretendard, sans-serif;letter-spacing:.03em;pointer-events:none}
+.ytBody{padding:9px 10px 10px;display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
+.ytDate{font-size:11.5px;font-weight:600;color:var(--quiet);font-family:'Barlow Condensed', Pretendard, sans-serif;letter-spacing:.04em}
+.ytTitle{margin:0;font-size:13px;font-weight:600;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ytBtn{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:38px;padding:0 10px;border-radius:10px;background:#E62117;color:#fff;font-size:12px;font-weight:700;text-decoration:none;text-align:center;line-height:1.25;transition:transform .12s ease-out}
+.ytBtn:active{transform:scale(.97)}
+
 /* ── date rows ─────────────────────── */
 .dates{margin-top:12px;min-width:0;width:100%}
 .row{display:flex;flex-wrap:nowrap;gap:7px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:1px 0 3px;min-width:0;width:100%;white-space:nowrap;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
@@ -347,9 +375,21 @@ a{color:inherit}
 .xlink.isVideo{background:#FF7FAE;color:#111326;box-shadow:0 4px 16px rgb(255 127 174 / .38)}
 .xlink.isVideo .xlT{display:none}
 .xlink.isVideo .xlV{display:inline}
-/* 바로 재생하는 영상 2개 (메리크리스마스 · 고정 영상) */
+/* 바로 재생하는 영상 (아카이브에 담은 로컬 mp4) */
 .tile video.vCover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#000}
 .tile.liveTile .shade,.tile.liveTile .meta{display:none}
+/* 고정 영상 hero: 영상 아래 얇은 바에 길이·날짜와 'X에서 원본 보기' 링크 */
+.tile.pinHero.liveTile{aspect-ratio:auto;max-height:none;display:flex;flex-direction:column;background:#0b0d1c}
+.tile.pinHero.liveTile .heroVidWrap{position:relative;width:100%;aspect-ratio:16/9;max-height:min(64vh,600px);background:#000}
+@media (max-width:619px){ .tile.pinHero.liveTile .heroVidWrap{aspect-ratio:4/3} }
+.heroBar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px 6px 12px;min-height:46px;background:#0b0d1c;color:#fff;flex:none}
+.heroMeta{display:inline-flex;align-items:center;gap:5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;font-weight:600;color:rgb(255 255 255 / .82)}
+.heroMeta svg{width:13px;height:13px;flex:none}
+.heroSlot{display:inline-flex;align-items:center;flex:none}
+.heroXlink{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 13px;border-radius:999px;background:#F2F3FB;color:#111326;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .12s ease-out}
+.heroXlink:active{transform:scale(.97)}
+.heroXlink::after{content:"↗";font-weight:700}
+.heroXlink .xlV,.heroXlink .xlF{display:none}
 .twCell video.twVid{display:block;width:100%;height:100%;object-fit:cover;background:#000}
 .twMedia.n1 .twCell video.twVid{height:auto}
 .mMedia video.mVid{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;display:block;background:#000}
@@ -428,6 +468,7 @@ window.goatcounter = window.goatcounter || {};
     <button class="tab" role="tab" data-type="hq" aria-selected="false">📂 고화질 <b id="cntHq">20</b><i id="cntHqSub">사진 46장</i></button>
     <button class="tab" role="tab" data-type="video" aria-selected="false">📽️ 영상 <b id="cntVideo">62</b><i id="cntVideoSub">영상 63개</i></button>
     <button class="tab" role="tab" data-type="preview" aria-selected="false">📸 프리뷰 <b id="cntPreview">65</b><i id="cntPreviewSub">사진 151장</i></button>
+    <button class="tab" role="tab" data-type="yt" aria-selected="false">🎁 유튜브 <b id="cntYt">13</b><i id="cntYtSub">영상 4 · Shorts 9</i></button>
   </nav>
 
   <section class="dates" aria-label="날짜 필터">
@@ -1075,7 +1116,7 @@ window.goatcounter = window.goatcounter || {};
   // ── GoatCounter 이벤트 추적 ────────────────────────────
   // count.js는 async로 불리므로, 아직 로드되지 않았으면 큐에 쌓았다가 로드되면 보낸다.
   var GC_QUEUE = [];
-  var GC_TABS = { tweet: '트윗 탭', hq: '고화질 탭', video: '영상 탭', preview: '프리뷰 탭' };
+  var GC_TABS = { tweet: '트윗 탭', hq: '고화질 탭', video: '영상 탭', preview: '프리뷰 탭', yt: '유튜브 탭' };
   var ITEM_BY_ID = {};
   function gcReady(){ return !!(window.goatcounter && typeof window.goatcounter.count === 'function'); }
   function gcFlush(){
@@ -1095,10 +1136,16 @@ window.goatcounter = window.goatcounter || {};
     return d + ' ' + t;
   }
   // 아카이브에 직접 담아 바로 재생하는 영상 (축소 인코딩한 로컬 mp4)
-  var LIVE_VIDEOS = {
-    '2135968214756790698': { src: 'assets/v_2135968214756790698.mp4', poster: 'assets/v_2135968214756790698.jpg' },
-    '2111844190359580833': { src: 'assets/v_2111844190359580833.mp4', poster: 'assets/v_2111844190359580833.jpg' }
-  };
+  // 게시물 id → 미디어 index(문자열) → { src, poster, dur, w, h }
+  var LIVE_VIDEOS = {"1913616576240337323":{"0":{"src":"assets/v_1913616576240337323.mp4","poster":"assets/v_1913616576240337323.jpg","dur":24.1,"w":640,"h":360}},"1919428955548877194":{"0":{"src":"assets/v_1919428955548877194.mp4","poster":"assets/v_1919428955548877194.jpg","dur":36.3,"w":512,"h":640}},"1919719805151580577":{"0":{"src":"assets/v_1919719805151580577.mp4","poster":"assets/v_1919719805151580577.jpg","dur":37.2,"w":640,"h":640}},"1920653330394579095":{"0":{"src":"assets/v_1920653330394579095.mp4","poster":"assets/v_1920653330394579095.jpg","dur":49.9,"w":640,"h":338}},"1920654859784610109":{"0":{"src":"assets/v_1920654859784610109.mp4","poster":"assets/v_1920654859784610109.jpg","dur":56.9,"w":640,"h":338}},"1929071023267140027":{"0":{"src":"assets/v_1929071023267140027.mp4","poster":"assets/v_1929071023267140027.jpg","dur":19.8,"w":360,"h":640}},"1938920421778432395":{"0":{"src":"assets/v_1938920421778432395.mp4","poster":"assets/v_1938920421778432395.jpg","dur":21.8,"w":480,"h":640}},"1967357360839766527":{"0":{"src":"assets/v_1967357360839766527.mp4","poster":"assets/v_1967357360839766527.jpg","dur":25.1,"w":582,"h":640}},"1971877968567013707":{"0":{"src":"assets/v_1971877968567013707.mp4","poster":"assets/v_1971877968567013707.jpg","dur":21.6,"w":640,"h":640}},"1971905005180579946":{"0":{"src":"assets/v_1971905005180579946.mp4","poster":"assets/v_1971905005180579946.jpg","dur":28.6,"w":640,"h":480}},"1979245316957442539":{"0":{"src":"assets/v_1979245316957442539.mp4","poster":"assets/v_1979245316957442539.jpg","dur":30.8,"w":582,"h":640}},"1979250508671127843":{"0":{"src":"assets/v_1979250508671127843.mp4","poster":"assets/v_1979250508671127843.jpg","dur":23.6,"w":512,"h":640}},"1979573248146002028":{"0":{"src":"assets/v_1979573248146002028.mp4","poster":"assets/v_1979573248146002028.jpg","dur":146.8,"w":640,"h":360}},"1979809471653347340":{"0":{"src":"assets/v_1979809471653347340.mp4","poster":"assets/v_1979809471653347340.jpg","dur":14.4,"w":634,"h":640}},"1984955356032979438":{"0":{"src":"assets/v_1984955356032979438.mp4","poster":"assets/v_1984955356032979438.jpg","dur":14.5,"w":640,"h":640}},"2001300952951718202":{"0":{"src":"assets/v_2001300952951718202.mp4","poster":"assets/v_2001300952951718202.jpg","dur":6.1,"w":512,"h":640}},"2004873729281786018":{"0":{"src":"assets/v_2004873729281786018.mp4","poster":"assets/v_2004873729281786018.jpg","dur":244.9,"w":634,"h":640}},"2012349247232802833":{"0":{"src":"assets/v_2012349247232802833.mp4","poster":"assets/v_2012349247232802833.jpg","dur":29.2,"w":634,"h":640}},"2019374574559981948":{"0":{"src":"assets/v_2019374574559981948.mp4","poster":"assets/v_2019374574559981948.jpg","dur":25.3,"w":634,"h":640}},"2022700242215596235":{"0":{"src":"assets/v_2022700242215596235.mp4","poster":"assets/v_2022700242215596235.jpg","dur":23.4,"w":634,"h":640}},"2022710250294718860":{"0":{"src":"assets/v_2022710250294718860.mp4","poster":"assets/v_2022710250294718860.jpg","dur":46.0,"w":634,"h":640}},"2039281829895929998":{"0":{"src":"assets/v_2039281829895929998.mp4","poster":"assets/v_2039281829895929998.jpg","dur":19.2,"w":640,"h":480}},"2039771127833399444":{"0":{"src":"assets/v_2039771127833399444_1.mp4","poster":"assets/v_2039771127833399444_1.jpg","dur":30.5,"w":360,"h":640},"1":{"src":"assets/v_2039771127833399444_2.mp4","poster":"assets/v_2039771127833399444_2.jpg","dur":32.8,"w":360,"h":640}},"2040827004464103751":{"0":{"src":"assets/v_2040827004464103751.mp4","poster":"assets/v_2040827004464103751.jpg","dur":87.3,"w":640,"h":360}},"2045479223478079700":{"0":{"src":"assets/v_2045479223478079700.mp4","poster":"assets/v_2045479223478079700.jpg","dur":26.4,"w":640,"h":480}},"2045691901941321879":{"0":{"src":"assets/v_2045691901941321879.mp4","poster":"assets/v_2045691901941321879.jpg","dur":13.8,"w":512,"h":640}},"2054211609732821295":{"0":{"src":"assets/v_2054211609732821295.mp4","poster":"assets/v_2054211609732821295.jpg","dur":187.8,"w":640,"h":480}},"2054246392034668881":{"0":{"src":"assets/v_2054246392034668881.mp4","poster":"assets/v_2054246392034668881.jpg","dur":225.3,"w":640,"h":480}},"2055313818243485716":{"0":{"src":"assets/v_2055313818243485716.mp4","poster":"assets/v_2055313818243485716.jpg","dur":14.0,"w":360,"h":640}},"2055324963285164362":{"0":{"src":"assets/v_2055324963285164362.mp4","poster":"assets/v_2055324963285164362.jpg","dur":6.5,"w":640,"h":480}},"2055515614165553404":{"0":{"src":"assets/v_2055515614165553404.mp4","poster":"assets/v_2055515614165553404.jpg","dur":5.2,"w":640,"h":480}},"2055543766975754266":{"0":{"src":"assets/v_2055543766975754266.mp4","poster":"assets/v_2055543766975754266.jpg","dur":13.3,"w":512,"h":640}},"2055685115578311044":{"0":{"src":"assets/v_2055685115578311044.mp4","poster":"assets/v_2055685115578311044.jpg","dur":30.3,"w":582,"h":640}},"2061084300196638769":{"0":{"src":"assets/v_2061084300196638769.mp4","poster":"assets/v_2061084300196638769.jpg","dur":11.7,"w":640,"h":480}},"2061092987397181670":{"0":{"src":"assets/v_2061092987397181670.mp4","poster":"assets/v_2061092987397181670.jpg","dur":7.8,"w":640,"h":480}},"2061324301404623271":{"0":{"src":"assets/v_2061324301404623271.mp4","poster":"assets/v_2061324301404623271.jpg","dur":57.6,"w":640,"h":360}},"2063659046025207995":{"0":{"src":"assets/v_2063659046025207995.mp4","poster":"assets/v_2063659046025207995.jpg","dur":9.5,"w":640,"h":480}},"2063663543682322935":{"0":{"src":"assets/v_2063663543682322935.mp4","poster":"assets/v_2063663543682322935.jpg","dur":8.5,"w":640,"h":480}},"2063823740975370571":{"0":{"src":"assets/v_2063823740975370571.mp4","poster":"assets/v_2063823740975370571.jpg","dur":10.1,"w":480,"h":640}},"2063862849722888266":{"0":{"src":"assets/v_2063862849722888266.mp4","poster":"assets/v_2063862849722888266.jpg","dur":24.3,"w":640,"h":480}},"2067634528601190557":{"0":{"src":"assets/v_2067634528601190557.mp4","poster":"assets/v_2067634528601190557.jpg","dur":5.5,"w":512,"h":640}},"2067785022971760671":{"0":{"src":"assets/v_2067785022971760671.mp4","poster":"assets/v_2067785022971760671.jpg","dur":7.0,"w":640,"h":480}},"2072950133055181252":{"0":{"src":"assets/v_2072950133055181252.mp4","poster":"assets/v_2072950133055181252.jpg","dur":28.6,"w":640,"h":480}},"2078149083823558957":{"0":{"src":"assets/v_2078149083823558957.mp4","poster":"assets/v_2078149083823558957.jpg","dur":75.4,"w":640,"h":480}},"2078694817870274690":{"0":{"src":"assets/v_2078694817870274690.mp4","poster":"assets/v_2078694817870274690.jpg","dur":8.3,"w":512,"h":640}},"2078822695991640368":{"0":{"src":"assets/v_2078822695991640368.mp4","poster":"assets/v_2078822695991640368.jpg","dur":46.8,"w":360,"h":640}},"2080808342034018544":{"1":{"src":"assets/v_2080808342034018544.mp4","poster":"assets/v_2080808342034018544.jpg","dur":15.1,"w":512,"h":640}},"2080877256331981057":{"0":{"src":"assets/v_2080877256331981057.mp4","poster":"assets/v_2080877256331981057.jpg","dur":23.9,"w":360,"h":640}},"2081305360137343183":{"0":{"src":"assets/v_2081305360137343183.mp4","poster":"assets/v_2081305360137343183.jpg","dur":51.5,"w":640,"h":480}},"2083194457894309984":{"0":{"src":"assets/v_2083194457894309984.mp4","poster":"assets/v_2083194457894309984.jpg","dur":179.6,"w":360,"h":640}},"2083520950990205402":{"0":{"src":"assets/v_2083520950990205402.mp4","poster":"assets/v_2083520950990205402.jpg","dur":8.1,"w":512,"h":640}},"2084601631019262326":{"0":{"src":"assets/v_2084601631019262326.mp4","poster":"assets/v_2084601631019262326.jpg","dur":13.9,"w":512,"h":640}},"2085013958721933499":{"0":{"src":"assets/v_2085013958721933499.mp4","poster":"assets/v_2085013958721933499.jpg","dur":177.9,"w":360,"h":640}},"2088937010874741074":{"0":{"src":"assets/v_2088937010874741074.mp4","poster":"assets/v_2088937010874741074.jpg","dur":59.9,"w":640,"h":480}},"2095134893068210636":{"0":{"src":"assets/v_2095134893068210636.mp4","poster":"assets/v_2095134893068210636.jpg","dur":29.8,"w":640,"h":480}},"2106397449753665912":{"0":{"src":"assets/v_2106397449753665912.mp4","poster":"assets/v_2106397449753665912.jpg","dur":38.1,"w":640,"h":480}},"2106411460218032275":{"0":{"src":"assets/v_2106411460218032275.mp4","poster":"assets/v_2106411460218032275.jpg","dur":7.7,"w":640,"h":640}},"2108182546144235767":{"0":{"src":"assets/v_2108182546144235767.mp4","poster":"assets/v_2108182546144235767.jpg","dur":27.8,"w":640,"h":640}},"2111496570437067170":{"0":{"src":"assets/v_2111496570437067170.mp4","poster":"assets/v_2111496570437067170.jpg","dur":7.7,"w":640,"h":480}},"2111844190359580833":{"0":{"src":"assets/v_2111844190359580833.mp4","poster":"assets/v_2111844190359580833.jpg","dur":190.1,"w":480,"h":270}},"2114299011150868751":{"0":{"src":"assets/v_2114299011150868751.mp4","poster":"assets/v_2114299011150868751.jpg","dur":11.3,"w":582,"h":640}},"2135968214756790698":{"0":{"src":"assets/v_2135968214756790698.mp4","poster":"assets/v_2135968214756790698.jpg","dur":25.4,"w":640,"h":480}}};
+  function liveFor(it, mi){
+    if (!it) return null;
+    var e = LIVE_VIDEOS[String(it.id)];
+    if (!e) return null;
+    return e[String(mi)] || null;
+  }
+  // 🎁 유튜브 탭 (@uo_iiiiis77) — 썸네일은 로컬, 영상은 유튜브로 연결
+  var YT = [{"id":"z6MbR0N0MBs","kind":"video","title":"[4K] 261003 유나이트 시온 (YOUNITE SION) - POSE! (姿態) | @ 2026 제61회 속초 설악문화제 | FanCam","url":"https://www.youtube.com/watch?v=z6MbR0N0MBs","dur":"3:02","date":"2026-10-07","thumb":"assets/yt/z6MbR0N0MBs.webp"},{"id":"DWfjAOLI3Tc","kind":"video","title":"[4K] 260902 유나이트 시온 (YOUNITE SION) -So Alive | @ 뮤콘 MU:CON 2026 SHOWCASE | FanCam","url":"https://www.youtube.com/watch?v=DWfjAOLI3Tc","dur":"3:44","date":"2026-09-30","thumb":"assets/yt/DWfjAOLI3Tc.webp"},{"id":"YGOzZYqtpMo","kind":"video","title":"[4K] 260214 유나이트 시온 (YOUNITE SION) -Shoot Out | @ MINI FAN- CON | 몬스타엑스 (MONSTA X) COVER | FanCam","url":"https://www.youtube.com/watch?v=YGOzZYqtpMo","dur":"3:47","date":"2026-04-17","thumb":"assets/yt/YGOzZYqtpMo.webp"},{"id":"5a9n9WN0rlY","kind":"video","title":"[4K] 260214 유나이트 시온 (YOUNITE SION) -ACORDA PEDRINHO | @MINI FAN- CON | FanCam","url":"https://www.youtube.com/watch?v=5a9n9WN0rlY","dur":"3:09","date":"2026-04-15","thumb":"assets/yt/5a9n9WN0rlY.webp"},{"id":"4mBOyigEGr0","kind":"short","title":"유나이트 시온 [So Alive-YOUNITE] #shorts","url":"https://www.youtube.com/shorts/4mBOyigEGr0","dur":"0:49","date":"2026-09-03","thumb":"assets/yt/4mBOyigEGr0.webp"},{"id":"JkgU3t7ztaM","kind":"short","title":"유나이트 시온 [So Alive-YOUNITE] #shorts","url":"https://www.youtube.com/shorts/JkgU3t7ztaM","dur":"0:19","date":"2026-09-03","thumb":"assets/yt/JkgU3t7ztaM.webp"},{"id":"X1RkeUy--6Y","kind":"short","title":"유나이트 시온 [Miracle Day-YOUNITE] #shorts","url":"https://www.youtube.com/shorts/X1RkeUy--6Y","dur":"0:47","date":"2026-08-22","thumb":"assets/yt/X1RkeUy--6Y.webp"},{"id":"puJhZmzWjqw","kind":"short","title":"#유나이트 #시온 붐샤카라카 챌린지 #short","url":"https://www.youtube.com/shorts/puJhZmzWjqw","dur":"0:34","date":"2026-05-22","thumb":"assets/yt/puJhZmzWjqw.webp"},{"id":"JUx1uoKdBMM","kind":"short","title":"유나이트 시온 [평행선-YOUNITE] #shorts","url":"https://www.youtube.com/shorts/JUx1uoKdBMM","dur":"0:28","date":"2026-05-13","thumb":"assets/yt/JUx1uoKdBMM.webp"},{"id":"-nvNttrDM5A","kind":"short","title":"유나이트 시온 [평행선-YOUNITE] #shorts","url":"https://www.youtube.com/shorts/-nvNttrDM5A","dur":"0:20","date":"2026-05-13","thumb":"assets/yt/-nvNttrDM5A.webp"},{"id":"QXmGrmiZQoA","kind":"short","title":"유나이트 시온 [한화이글스 시타 영상 @대전볼파크] #shorts","url":"https://www.youtube.com/shorts/QXmGrmiZQoA","dur":"0:17","date":"2026-04-07","thumb":"assets/yt/QXmGrmiZQoA.webp"},{"id":"T_6rWcdWglE","kind":"short","title":"유나이트 시온 [Shoot Out-MONSTA X(몬스타엑스)] #shorts","url":"https://www.youtube.com/shorts/T_6rWcdWglE","dur":"0:54","date":"2026-04-06","thumb":"assets/yt/T_6rWcdWglE.webp"},{"id":"xrGC3ddpFB8","kind":"short","title":"유나이트 시온 [Shoot Out-MONSTA X(몬스타엑스)] #shorts","url":"https://www.youtube.com/shorts/xrGC3ddpFB8","dur":"0:24","date":"2026-04-06","thumb":"assets/yt/xrGC3ddpFB8.webp"}];
 
   // ── KST helpers ────────────────────────────
   var KST = 9 * 3600 * 1000;
@@ -1291,6 +1338,11 @@ window.goatcounter = window.goatcounter || {};
   });
 
   // ── tools ────────────────────────────
+  var datesEl = document.querySelector('.dates'), toolsEl = document.querySelector('.tools');
+  function setYtChrome(on){
+    if (datesEl) datesEl.hidden = on;
+    if (toolsEl) toolsEl.hidden = on;
+  }
   var qInput = $('q');
   qInput.addEventListener('input', function(){ S.q = qInput.value.trim().toLowerCase(); render(); });
   var sortBtn = $('sortBtn');
@@ -1343,6 +1395,8 @@ window.goatcounter = window.goatcounter || {};
   var FEED_PAGE = 40, feedList = [], feedShown = 0, feedIO = null;
   function render(){
     releaseGridLinks();
+    setYtChrome(S.type === 'yt');
+    if (S.type === 'yt'){ renderYt(); return; }
     var list = items.filter(matches);
     if (!S.sortNew) list = list.slice().reverse();
     // 영상 탭: 고정(pin) 영상은 최신순일 때 맨 위에 풀폭으로 크게. (오래된순은 시간순 그대로)
@@ -1371,6 +1425,38 @@ window.goatcounter = window.goatcounter || {};
     for (var i = 0; i < list.length; i++) frag.appendChild(buildTile(list[i], !!(heroId && list[i].id === heroId)));
     grid.appendChild(frag);
     observeLazy();
+  }
+
+  // ── 🎁 유튜브 탭: 🎬 영상(가로 16:9) / ⚡ Shorts(세로 9:16) ────────────────────────────
+  function ytDateText(d){ return (d || '').replace(/-/g, '.'); }
+  function ytFmtTitle(y){ return ytDateText(y.date) + ' ' + (y.title || '유튜브 영상'); }
+  function ytCard(y){
+    var href = escapeHtml(y.url), cls = y.kind === 'short' ? 'short' : 'video';
+    var id = escapeHtml(y.id), tt = escapeHtml(ytFmtTitle(y));
+    return '<article class="ytCard ' + cls + '" data-yid="' + id + '">' +
+      '<a class="ytThumb" href="' + href + '" target="_blank" rel="noopener" data-yt="' + id + '" data-yttitle="' + tt + '">' +
+        '<img src="' + escapeHtml(y.thumb) + '" alt="" loading="lazy" decoding="async">' +
+        '<span class="ytPlay">' + ICON_PLAY + '</span>' +
+        '<span class="ytDur">' + escapeHtml(y.dur) + '</span>' +
+      '</a>' +
+      '<div class="ytBody">' +
+        '<span class="ytDate">' + escapeHtml(ytDateText(y.date)) + '</span>' +
+        '<h3 class="ytTitle">' + escapeHtml(y.title) + '</h3>' +
+        '<a class="ytBtn" href="' + href + '" target="_blank" rel="noopener" data-yt="' + id + '" data-yttitle="' + tt + '">▶ 유튜브에서 보기 ↗</a>' +
+      '</div></article>';
+  }
+  function renderYt(){
+    var vids = YT.filter(function(y){ return y.kind !== 'short'; });
+    var shorts = YT.filter(function(y){ return y.kind === 'short'; });
+    feedList = []; feedShown = 0; feedMoreBtn.hidden = true;
+    grid.className = 'ytWrap';
+    empty.hidden = true;
+    countEl.textContent = '유튜브 ' + YT.length + '개 · 영상 ' + vids.length + ' · Shorts ' + shorts.length;
+    var h = '<div class="ytHead"><span class="ytCh">🎁 유오의 유튜브 <i>@uo_iiiiis77</i></span>' +
+      '<a class="ytChLink" href="https://www.youtube.com/@uo_iiiiis77" target="_blank" rel="noopener" data-yt="channel" data-yttitle="유튜브 채널 @uo_iiiiis77">채널 열기 ↗</a></div>';
+    if (vids.length) h += '<section class="ytSec"><h2 class="ytSecH">🎬 영상 <i>' + vids.length + '</i></h2><div class="ytGrid videos">' + vids.map(ytCard).join('') + '</div></section>';
+    if (shorts.length) h += '<section class="ytSec"><h2 class="ytSecH">⚡ Shorts <i>' + shorts.length + '</i></h2><div class="ytGrid shorts">' + shorts.map(ytCard).join('') + '</div></section>';
+    grid.innerHTML = h;
   }
 
   // ── X-style timeline feed (트윗 탭: 40개씩 점진 렌더) ────────────────────────────
@@ -1461,7 +1547,8 @@ window.goatcounter = window.goatcounter || {};
   function buildTile(it, hero){
     var ci = coverIndex(it);
     var cm = it.m[ci] || null;
-    var liveHero = !!(hero && cm && cm.k === 'v' && LIVE_VIDEOS[it.id]);
+    var lvHero = (hero && cm && cm.k === 'v') ? liveFor(it, ci) : null;
+    var liveHero = !!lvHero;
     var btn = document.createElement('div');
     btn.setAttribute('role', 'button');
     btn.setAttribute('tabindex', '0');
@@ -1472,7 +1559,7 @@ window.goatcounter = window.goatcounter || {};
     if (it.m.length){
       if (cm){
         if (liveHero){
-          html += '<video class="vCover" controls playsinline preload="metadata" poster="' + LIVE_VIDEOS[it.id].poster + '" src="' + LIVE_VIDEOS[it.id].src + '"></video>';
+          html += '<div class="heroVidWrap"><video class="vCover" controls playsinline preload="metadata" poster="' + lvHero.poster + '" src="' + lvHero.src + '"></video></div>';
         } else {
           html += cellSvg(cm, 'cover');
         }
@@ -1490,6 +1577,9 @@ window.goatcounter = window.goatcounter || {};
         html += ICON_PHOTO + (it.hasVideo ? it.m.length + '개' : '사진 ' + it.nPhoto + '장');
       }
       html += '</span><span class="md">' + it.k.short + '</span></span>';
+      if (liveHero){
+        html += '<div class="heroBar"><span class="heroMeta">' + ICON_PLAY + (cm.dur ? durText(cm.dur) : '영상') + ' · ' + it.k.full.replace(' KST', '') + '</span><span class="heroSlot"></span></div>';
+      }
     } else {
       if (it.pin) html += '<span class="badgeRow"><span class="badge pin">📌 고정</span></span>';
       html += '<p class="ttext">' + escapeHtml(it.text) + '</p>';
@@ -1516,7 +1606,12 @@ window.goatcounter = window.goatcounter || {};
     var tileVid = btn.querySelector('video');
     if (tileVid) tileVid.addEventListener('click', function(ev){ if (ev && ev.stopPropagation) ev.stopPropagation(); });
 
-    btn.addEventListener('click', function(){ openModal(it, ci); });
+    // 고정 hero의 'X에서 원본 보기' 링크: 정적 <a href> 노드를 hero 바에 옮겨 붙인다
+    if (liveHero){
+      var heroSlot = btn.querySelector('.heroSlot');
+      if (heroSlot) mountHeroLink(it, heroSlot);
+    }
+    btn.addEventListener('click', function(e){ if (e && e.target && e.target.closest && e.target.closest('a')) return; openModal(it, ci); });
     btn.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openModal(it, ci); } });
     return btn;
   }
@@ -1549,10 +1644,10 @@ window.goatcounter = window.goatcounter || {};
       for (var i = 0; i < n; i++){
         var mm = it.m[i];
         var fit = (n === 1 && mm.k === 'p') ? 'meet' : 'slice';
-        var lvT = (mm.k === 'v' && LIVE_VIDEOS[it.id]) ? LIVE_VIDEOS[it.id] : null;
+        var lvT = (mm.k === 'v') ? liveFor(it, i) : null;
         html += '<div class="twCell" data-mi="' + i + '">';
         if (lvT){
-          html += '<video class="twVid" controls playsinline preload="metadata" poster="' + lvT.poster + '" src="' + lvT.src + '"' + (n === 1 ? (' style="aspect-ratio:' + mm.w + '/' + mm.h + '"') : '') + '></video>';
+          html += '<video class="twVid" controls playsinline preload="none" poster="' + lvT.poster + '" src="' + lvT.src + '"' + (n === 1 ? (' style="aspect-ratio:' + mm.w + '/' + mm.h + '"') : '') + '></video>';
         } else {
           html += cellSvg(mm, 'twImg', false, fit, n === 1 ? ('aspect-ratio:' + mm.w + '/' + mm.h) : '');
           if (mm.k === 'v'){
@@ -1632,7 +1727,7 @@ window.goatcounter = window.goatcounter || {};
     if (!node) return;
     node._modal = false;
     if (node._home){
-      node.className = 'twXlink inFeed';
+      node.className = node._homeCls || 'twXlink inFeed';
       node._home.appendChild(node);
     } else parkNode(node);
   }
@@ -1654,6 +1749,17 @@ window.goatcounter = window.goatcounter || {};
     if (node.parentNode) node.parentNode.removeChild(node);
     node.className = 'twXlink inFeed';
     node._home = slot;
+    node._homeCls = 'twXlink inFeed';
+    slot.appendChild(node);
+  }
+  // 고정 영상 hero 카드의 'X에서 원본 보기 ↗' 링크 (같은 정적 <a href> 노드를 옮겨 쓴다)
+  function mountHeroLink(it, slot){
+    var node = XL[it.id];
+    if (!node || !slot || node._modal) return;
+    if (node.parentNode) node.parentNode.removeChild(node);
+    node.className = 'heroXlink';
+    node._home = slot;
+    node._homeCls = 'heroXlink';
     slot.appendChild(node);
   }
   var modalMainNode = null, modalQuoteNode = null;
@@ -1666,7 +1772,7 @@ window.goatcounter = window.goatcounter || {};
     var node = XL[it.id];
     if (node){
       if (node.parentNode) node.parentNode.removeChild(node);
-      node.className = 'xlink' + (m && m.k === 'v' && !LIVE_VIDEOS[it.id] ? ' isVideo' : '');
+      node.className = 'xlink' + (m && m.k === 'v' && !liveFor(it, mediaIdx) ? ' isVideo' : '');
       node._modal = true;
       mLinks.insertBefore(node, mCopy);
       modalMainNode = node;
@@ -1731,8 +1837,9 @@ window.goatcounter = window.goatcounter || {};
       mMedia.innerHTML = '<div class="mNoMedia">' + escapeHtml(it.text || '') + '</div>';
     } else if (m.k === 'p'){
       mMedia.innerHTML = cellSvg(m, 'mSvg', true);
-    } else if (LIVE_VIDEOS[it.id]){
-      mMedia.innerHTML = '<video class="mVid" controls playsinline preload="metadata" poster="' + LIVE_VIDEOS[it.id].poster + '" src="' + LIVE_VIDEOS[it.id].src + '"></video>' +
+    } else if (m.k === 'v' && liveFor(it, mediaIdx)){
+      var lvM = liveFor(it, mediaIdx);
+      mMedia.innerHTML = '<video class="mVid" controls playsinline preload="metadata" poster="' + lvM.poster + '" src="' + lvM.src + '"></video>' +
         '<span class="vnote">아카이브에 담긴 영상 · 바로 재생</span>';
     } else {
       mMedia.innerHTML = cellSvg(m, 'mSvg', true) +
@@ -1760,7 +1867,7 @@ window.goatcounter = window.goatcounter || {};
       mQuote.innerHTML = '<b>인용한 게시물 · @vviiou__</b>' + escapeHtml(it.q.text);
     } else { mQuote.hidden = true; }
 
-    if (m && m.k === 'v' && LIVE_VIDEOS[it.id]){
+    if (m && m.k === 'v' && liveFor(it, mediaIdx)){
       mNote.hidden = false;
       mNote.textContent = '이 영상은 아카이브에 직접 담아 바로 재생돼요. 원본은 X에서도 볼 수 있어요.';
     } else if (m && m.k === 'v'){
@@ -1869,9 +1976,15 @@ window.goatcounter = window.goatcounter || {};
     var to = window.__gcTo;
     if (to) gcEvent('ref/' + to, '유입: ' + to);
   })();
+  // 🎁 유튜브 탭: 카드의 '유튜브에서 보기' / 썸네일 / 채널 링크 클릭 → yt/<id> 이벤트
+  document.addEventListener('click', function(e){
+    var ya = e.target && e.target.closest ? e.target.closest('a[data-yt]') : null;
+    if (!ya) return;
+    gcEvent('yt/' + ya.getAttribute('data-yt'), ya.getAttribute('data-yttitle') || '');
+  }, true);
   // X 원문 링크(X에서 보기 / X에서 영상 보기 / 인용된 게시물 보기) 클릭
   document.addEventListener('click', function(e){
-    var a = e.target && e.target.closest ? e.target.closest('a.xlink') : null;
+    var a = e.target && e.target.closest ? e.target.closest('a[data-sid], a[data-qid]') : null;
     if (!a) return;
     var sid = a.getAttribute('data-sid'), qid = a.getAttribute('data-qid');
     var id = sid || qid;
