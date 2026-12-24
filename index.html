@@ -157,6 +157,14 @@ a{color:inherit}
 .chip[aria-pressed="true"] i{color:var(--ground);opacity:.7}
 .chip:active{transform:scale(.97)}
 .dayRow{margin-top:7px}
+/* ── 월 → 스케줄 하위폴더(두 번째 줄) ─────────────── */
+.schedWrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s ease-out;min-width:0;width:100%}
+.schedWrap.open{grid-template-rows:1fr;margin-top:7px}
+.schedInner{min-height:0;overflow:hidden;min-width:0}
+.schedRow{padding-top:0}
+.schedRow .chip{font-size:12.5px;letter-spacing:0;gap:4px}
+.schedRow .chip.etcChip{color:var(--quiet)}
+.schedRow .chip[aria-pressed="true"].etcChip{color:var(--ground)}
 
 /* ── tools ─────────────────────────── */
 .tools{display:flex;gap:8px;align-items:center;margin-top:13px;flex-wrap:wrap;min-width:0}
@@ -473,6 +481,11 @@ window.goatcounter = window.goatcounter || {};
 
   <section class="dates" aria-label="날짜 필터">
     <div class="row" id="monthRow"></div>
+    <div class="schedWrap" id="schedWrap" aria-hidden="true">
+      <div class="schedInner">
+        <div class="row schedRow" id="schedRow" aria-label="스케줄 하위폴더"></div>
+      </div>
+    </div>
     <div class="row dayRow" id="dayRow" hidden></div>
   </section>
 
@@ -1147,6 +1160,9 @@ window.goatcounter = window.goatcounter || {};
   }
   // 🎁 유튜브 탭 (@uo_iiiiis77) — 썸네일은 로컬, 영상은 유튜브로 연결
   var YT = [{"id":"z6MbR0N0MBs","kind":"video","title":"[4K] 261003 유나이트 시온 (YOUNITE SION) - POSE! (姿態) | @ 2026 제61회 속초 설악문화제 | FanCam","url":"https://www.youtube.com/watch?v=z6MbR0N0MBs","dur":"3:02","date":"2026-10-07","thumb":"assets/yt/z6MbR0N0MBs.webp"},{"id":"DWfjAOLI3Tc","kind":"video","title":"[4K] 260902 유나이트 시온 (YOUNITE SION) -So Alive | @ 뮤콘 MU:CON 2026 SHOWCASE | FanCam","url":"https://www.youtube.com/watch?v=DWfjAOLI3Tc","dur":"3:44","date":"2026-09-30","thumb":"assets/yt/DWfjAOLI3Tc.webp"},{"id":"YGOzZYqtpMo","kind":"video","title":"[4K] 260214 유나이트 시온 (YOUNITE SION) -Shoot Out | @ MINI FAN- CON | 몬스타엑스 (MONSTA X) COVER | FanCam","url":"https://www.youtube.com/watch?v=YGOzZYqtpMo","dur":"3:47","date":"2026-04-17","thumb":"assets/yt/YGOzZYqtpMo.webp"},{"id":"5a9n9WN0rlY","kind":"video","title":"[4K] 260214 유나이트 시온 (YOUNITE SION) -ACORDA PEDRINHO | @MINI FAN- CON | FanCam","url":"https://www.youtube.com/watch?v=5a9n9WN0rlY","dur":"3:09","date":"2026-04-15","thumb":"assets/yt/5a9n9WN0rlY.webp"},{"id":"FGUoPkBQWJs","kind":"short","title":"Merry christmas🎄#sion #younite","url":"https://www.youtube.com/shorts/FGUoPkBQWJs","dur":"0:12","date":"2026-12-24","thumb":"assets/yt/FGUoPkBQWJs.webp"},{"id":"4mBOyigEGr0","kind":"short","title":"유나이트 시온 [So Alive-YOUNITE] #shorts","url":"https://www.youtube.com/shorts/4mBOyigEGr0","dur":"0:49","date":"2026-09-03","thumb":"assets/yt/4mBOyigEGr0.webp"},{"id":"JkgU3t7ztaM","kind":"short","title":"유나이트 시온 [So Alive-YOUNITE] #shorts","url":"https://www.youtube.com/shorts/JkgU3t7ztaM","dur":"0:19","date":"2026-09-03","thumb":"assets/yt/JkgU3t7ztaM.webp"},{"id":"X1RkeUy--6Y","kind":"short","title":"유나이트 시온 [Miracle Day-YOUNITE] #shorts","url":"https://www.youtube.com/shorts/X1RkeUy--6Y","dur":"0:47","date":"2026-08-22","thumb":"assets/yt/X1RkeUy--6Y.webp"},{"id":"puJhZmzWjqw","kind":"short","title":"#유나이트 #시온 붐샤카라카 챌린지 #short","url":"https://www.youtube.com/shorts/puJhZmzWjqw","dur":"0:34","date":"2026-05-22","thumb":"assets/yt/puJhZmzWjqw.webp"},{"id":"JUx1uoKdBMM","kind":"short","title":"유나이트 시온 [평행선-YOUNITE] #shorts","url":"https://www.youtube.com/shorts/JUx1uoKdBMM","dur":"0:28","date":"2026-05-13","thumb":"assets/yt/JUx1uoKdBMM.webp"},{"id":"-nvNttrDM5A","kind":"short","title":"유나이트 시온 [평행선-YOUNITE] #shorts","url":"https://www.youtube.com/shorts/-nvNttrDM5A","dur":"0:20","date":"2026-05-13","thumb":"assets/yt/-nvNttrDM5A.webp"},{"id":"QXmGrmiZQoA","kind":"short","title":"유나이트 시온 [한화이글스 시타 영상 @대전볼파크] #shorts","url":"https://www.youtube.com/shorts/QXmGrmiZQoA","dur":"0:17","date":"2026-04-07","thumb":"assets/yt/QXmGrmiZQoA.webp"},{"id":"T_6rWcdWglE","kind":"short","title":"유나이트 시온 [Shoot Out-MONSTA X(몬스타엑스)] #shorts","url":"https://www.youtube.com/shorts/T_6rWcdWglE","dur":"0:54","date":"2026-04-06","thumb":"assets/yt/T_6rWcdWglE.webp"},{"id":"xrGC3ddpFB8","kind":"short","title":"유나이트 시온 [Shoot Out-MONSTA X(몬스타엑스)] #shorts","url":"https://www.youtube.com/shorts/xrGC3ddpFB8","dur":"0:24","date":"2026-04-06","thumb":"assets/yt/xrGC3ddpFB8.webp"}];
+  // 📁 월별 → 스케줄별 하위폴더: build.py가 atlas.json을 전수 점검해 만든 매핑 (게시물 id → 스케줄명)
+  var SCHED = {"1878779593911644462":"250110 시온이 손뽀뽀","1908807881924739390":"250406 여의도 #FIND_YOUNITE","1913609334518587664":"250419 <YOUNIVERSE : CONNECTED>","1913616576240337323":"250419 <YOUNIVERSE : CONNECTED>","1913956454882750904":"250420 <YOUNIVERSE : CONNECTED>","1913974969433985190":"250420 <YOUNIVERSE : CONNECTED>","1914263697079546232":"250420 <YOUNIVERSE : CONNECTED>","1919352657833033788":"250505 에버라인 대면","1919370358202728657":"250505 에버라인 대면","1919428955548877194":"250505 에버라인 대면","1919719805151580577":"기타","1920653330394579095":"기타","1920654859784610109":"기타","1921189233345102322":"250510 인터아시아 대면","1921192260789481645":"250510 인터아시아 대면","1923637356609012047":"250517 뮤직앤드라마 대면","1923644989596369281":"250517 뮤직앤드라마 대면","1925906642106802554":"250523 비트로드 대면","1928052139579830554":"250529 도쿄 하도아레나","1928429119118680400":"250530 도쿄 츠츠지홀","1928770662144852250":"250531 도쿄 카라스야마","1929071023267140027":"250601 도쿄 메구로","1929117190642683972":"250601 도쿄 메구로","1929126744168014114":"250601 도쿄 메구로","1929134250173071665":"250601 도쿄 메구로","1930626557141512298":"250605 조은뮤직 대면","1930631761782071401":"250605 조은뮤직 대면","1933523098013478933":"250613 점프업 대면","1933539865834237976":"250613 점프업 대면","1938498234307244214":"250627 오사카 세븐파크","1938564132565074174":"250627 오사카 세븐파크","1938849674351509921":"250628 오사카 아사히홀","1938899515605688487":"250628 오사카 아사히홀","1938920421778432395":"250628 오사카 아사히홀","1939269178999075021":"250628 오사카 파르코 SPACE14","1951278250425999793":"250801 오사카 아리오야오 스퀘어","1951920530224763292":"250803 오사카 팬미팅 YOUNIVERSE COMPANY","1951927569487441943":"250803 오사카 팬미팅 YOUNIVERSE COMPANY","1952637125545136194":"250805 나고야 라라포트","1967219075442188331":"250914 에버라인 대면","1967357360839766527":"기타","1971877968567013707":"기타","1971898840837222728":"250927 메이크스타 대면","1971905005180579946":"250927 메이크스타 대면","1979206881127338325":"251017 디마뮤 대면","1979245316957442539":"251017 디마뮤 대면","1979250508671127843":"기타","1979511955573608782":"251018 메이크스타 대면","1979523347936580059":"251018 메이크스타 대면","1979573248146002028":"기타","1979809471653347340":"251018 메이크스타 대면","1979845528054796481":"251019 인터아시아 대면","1982777338858553811":"251027 퍼스트라이드 VIP 시사회","1983506096602988636":"250911 한양여대 행원제 <NOVA>","1984944632544084232":"251102 메이크스타 대면","1984955356032979438":"251102 메이크스타 대면","1987106247481696375":"250803 오사카 팬미팅 YOUNIVERSE COMPANY","1987107236976758850":"251102 메이크스타 대면","1998762126354297174":"251205 라틴나이트 인 서울","2001300952951718202":"기타","2004873729281786018":"기타","2012349247232802833":"기타","2017876001523700028":"250419 <YOUNIVERSE : CONNECTED>","2017880793159446782":"250420 <YOUNIVERSE : CONNECTED>","2017943546960261215":"250420 <YOUNIVERSE : CONNECTED>","2017949599500210213":"기타","2019374574559981948":"260205 서울패션위크 한나신","2019378932940959863":"260205 서울패션위크 한나신","2019380165739180300":"260205 서울패션위크 한나신","2019392511622672384":"260205 서울패션위크 한나신","2022650346116690177":"260214 MINI FAN-CON <LOVE TYPE>","2022668029142929431":"260214 MINI FAN-CON <LOVE TYPE>","2022700242215596235":"260214 MINI FAN-CON <LOVE TYPE>","2022708966720180560":"260214 MINI FAN-CON <LOVE TYPE>","2022710250294718860":"260214 MINI FAN-CON <LOVE TYPE>","2027244592056480096":"260214 MINI FAN-CON <LOVE TYPE>","2027246396177592595":"260214 MINI FAN-CON <LOVE TYPE>","2027246607222317293":"260214 MINI FAN-CON <LOVE TYPE>","2028447574743716144":"260214 MINI FAN-CON <LOVE TYPE>","2028448193567175108":"260214 MINI FAN-CON <LOVE TYPE>","2039281829895929998":"260401 대전 한화볼파크","2039314220769226978":"260401 대전 한화볼파크","2039771127833399444":"260401 대전 한화볼파크","2040827004464103751":"260401 대전 한화볼파크","2045479223478079700":"기타","2045691901941321879":"기타","2054172999209865424":"260512 INYUN 인연 쇼케이스","2054173401099686327":"260512 INYUN 인연 쇼케이스","2054211609732821295":"260512 INYUN 인연 쇼케이스","2054246392034668881":"260512 INYUN 인연 쇼케이스","2054552075678462118":"260513 개그콘서트","2055313818243485716":"260515 에버라인 대면","2055324963285164362":"260515 에버라인 대면","2055335829191663942":"260515 에버라인 대면","2055342145381564560":"260515 에버라인 대면","2055515614165553404":"260516 음중 미팬","2055518437095653403":"260516 음중 미팬","2055543766975754266":"260516 음중 미팬","2055685115578311044":"기타","2059664884133175451":"260527 친친방 퇴근길","2061084300196638769":"260531 디마뮤 대면","2061092987397181670":"260531 디마뮤 대면","2061324301404623271":"기타","2063659046025207995":"260607 케타포 대면","2063663543682322935":"260607 케타포 일일카페","2063823740975370571":"기타","2063862849722888266":"기타","2067634528601190557":"기타","2067785022971760671":"260618 에버라인 대면","2072950133055181252":"기타","2078149083823558957":"기타","2078694817870274690":"기타","2078822695991640368":"기타","2080663617310163004":"260724 후즈팬 대면","2080808342034018544":"260724 후즈팬 대면","2080877256331981057":"기타","2081305360137343183":"기타","2083147672576553163":"260731 오사카 브릴리아홀 미노오","2083194457894309984":"기타","2083494917519905056":"260801 오사카 세븐파크","2083520950990205402":"기타","2083884472697766316":"260802 오사카 파르코 SPACE14","2084601631019262326":"기타","2084959751100936640":"260805 도쿄스퀘어 히라츠카홀","2085013958721933499":"기타","2088937010874741074":"기타","2095134893068210636":"260902 뮤콘 쇼케이스","2096256912472130013":"260902 뮤콘 쇼케이스","2096975854488486257":"260724 후즈팬 대면","2098685072304218443":"260807 요코하마 YTJ 홀","2106385375891796388":"261003 속초 설악문화제","2106397449753665912":"261003 속초 설악문화제","2106411460218032275":"기타","2108182546144235767":"기타","2111484904982917292":"261017 구미 LG드림페스티벌","2111494552867741704":"261017 구미 LG드림페스티벌","2111496570437067170":"기타","2111844190359580833":"기타","2113929527269490928":"260515 에버라인 대면","2113929954069246094":"260515 에버라인 대면","2113930131924459726":"260515 에버라인 대면","2114299011150868751":"260515 에버라인 대면","2135968214756790698":"기타","2136105957616955639":"기타"};
+  function schedOf(it){ return (it && it.sched) || '기타'; }
 
   // ── KST helpers ────────────────────────────
   var KST = 9 * 3600 * 1000;
@@ -1187,9 +1203,11 @@ window.goatcounter = window.goatcounter || {};
       m: r.m, q: r.q || null, pin: !!r.pin, cls: cls, younite: yh,
       hasPhoto: ph.length > 0, hasVideo: vd.length > 0,
       nPhoto: ph.length, nVideo: vd.length,
-      hasTags: hasTags(r.text), folder: hasFolder(r.text), rc: r.rc || null, rby: r.rby || null
+      hasTags: hasTags(r.text), folder: hasFolder(r.text), rc: r.rc || null, rby: r.rby || null,
+      sched: SCHED[String(r.id)] || null
     };
     var hay = it.text + ' ' + k.full + ' ' + k.month + ' ' + k.dayKey + ' ' + (hashes(it.text).join(' '));
+    if (it.sched) hay += ' ' + it.sched;
     if (it.hasPhoto) hay += ' 사진' + (it.cls === 'hq' ? ' 고화질 📁고화질' + (it.rc === 'quote' ? ' 인용📁 인용고화질' : '') + (it.rc === 'date_rule' ? ' 날짜지정 날짜지정고화질' : '') : it.cls === 'preview' ? ' 프리뷰' : ' 트윗');
     if (it.hasVideo) hay += ' 영상';
     if (!it.m.length) hay += ' 텍스트';
@@ -1217,7 +1235,7 @@ window.goatcounter = window.goatcounter || {};
   loadFavs();
 
   // ── state ────────────────────────────
-  var S = { type:'tweet', month:'all', day:'all', q:'', sortNew:true, favOnly:false };
+  var S = { type:'tweet', month:'all', day:'all', sched:'all', q:'', sortNew:true, favOnly:false };
   var currentList = [];
 
   // ── static counts ────────────────────────────
@@ -1267,18 +1285,23 @@ window.goatcounter = window.goatcounter || {};
     if (S.type === 'tweet' && it.younite) return false;
     return true;
   }
+  // 고화질 · 프리뷰 · 영상 탭: 월을 고르면 아래 두 번째 줄에 스케줄(하위폴더) 칩이 펼쳐진다.
+  function isSchedTab(){ return S.type === 'hq' || S.type === 'preview' || S.type === 'video'; }
   function buildMonths(){
     months = {};
     items.forEach(function(it){
       if (!typeMatch(it)) return;
       var mk = it.k.monthKey;
-      if (!months[mk]) months[mk] = { label: it.k.month, n: 0, days: {} };
+      if (!months[mk]) months[mk] = { label: it.k.month, n: 0, days: {}, scheds: {} };
       months[mk].n++;
       var dk = it.k.d;
       months[mk].days[dk] = (months[mk].days[dk] || 0) + 1;
+      var sc = schedOf(it);
+      months[mk].scheds[sc] = (months[mk].scheds[sc] || 0) + 1;
     });
     monthKeys = Object.keys(months).sort().reverse();
-    if (S.month !== 'all' && !months[S.month]){ S.month = 'all'; S.day = 'all'; }
+    if (S.month !== 'all' && !months[S.month]){ S.month = 'all'; S.day = 'all'; S.sched = 'all'; }
+    if (S.month !== 'all' && S.sched !== 'all' && !months[S.month].scheds[S.sched]) S.sched = 'all';
   }
 
   function buildMonthRow(){
@@ -1288,7 +1311,7 @@ window.goatcounter = window.goatcounter || {};
     var all = document.createElement('button');
     all.className = 'chip'; all.dataset.month = 'all'; all.textContent = '전체 날짜';
     all.setAttribute('aria-pressed', String(S.month === 'all'));
-    all.addEventListener('click', function(){ S.month = 'all'; S.day = 'all'; buildMonthRow(); buildDayRow(); render(); });
+    all.addEventListener('click', function(){ S.month = 'all'; S.day = 'all'; S.sched = 'all'; buildMonthRow(); buildDayRow(); buildSchedRow(); render(); });
     row.appendChild(all);
     monthKeys.forEach(function(mk){
       var b = document.createElement('button');
@@ -1296,9 +1319,9 @@ window.goatcounter = window.goatcounter || {};
       b.innerHTML = months[mk].label + ' <i>' + months[mk].n + '</i>';
       b.setAttribute('aria-pressed', String(S.month === mk));
       b.addEventListener('click', function(){
-        if (S.month === mk){ S.month = 'all'; S.day = 'all'; }
-        else { S.month = mk; S.day = 'all'; }
-        buildMonthRow(); buildDayRow(); render();
+        if (S.month === mk){ S.month = 'all'; S.day = 'all'; S.sched = 'all'; }
+        else { S.month = mk; S.day = 'all'; S.sched = 'all'; }
+        buildMonthRow(); buildDayRow(); buildSchedRow(); render();
       });
       row.appendChild(b);
     });
@@ -1306,7 +1329,7 @@ window.goatcounter = window.goatcounter || {};
   function buildDayRow(){
     var row = $('dayRow');
     row.innerHTML = '';
-    if (S.month === 'all'){ row.hidden = true; return; }
+    if (S.type !== 'tweet' || S.month === 'all'){ row.hidden = true; return; }
     row.hidden = false;
     var days = months[S.month].days;
     var dkeys = Object.keys(days).sort().reverse();
@@ -1324,16 +1347,57 @@ window.goatcounter = window.goatcounter || {};
       row.appendChild(b);
     });
   }
-  buildMonthRow(); buildDayRow();
+  // 월별 스케줄 하위폴더 칩: '전체' + 행사 날짜(YYMMDD) 최신순 · '기타'는 맨 뒤 · 개수 포함
+  var schedLastMonth = null;
+  function buildSchedRow(){
+    var wrap = $('schedWrap'), row = $('schedRow');
+    row.innerHTML = '';
+    if (!isSchedTab() || S.month === 'all' || !months[S.month]){
+      schedLastMonth = null;
+      wrap.classList.remove('open');
+      wrap.setAttribute('aria-hidden', 'true');
+      return;
+    }
+    var scheds = months[S.month].scheds;
+    var keys = Object.keys(scheds).sort(function(a, b){
+      if (a === '기타' && b !== '기타') return 1;
+      if (b === '기타' && a !== '기타') return -1;
+      var da = parseInt(a.slice(0, 6), 10) || 0, db = parseInt(b.slice(0, 6), 10) || 0;
+      if (da !== db) return db - da;
+      return a < b ? -1 : (a > b ? 1 : 0);
+    });
+    var all = document.createElement('button');
+    all.className = 'chip schedChip'; all.dataset.sched = 'all'; all.textContent = '전체';
+    all.setAttribute('aria-pressed', String(S.sched === 'all'));
+    all.addEventListener('click', function(){ S.sched = 'all'; buildSchedRow(); render(); });
+    row.appendChild(all);
+    keys.forEach(function(name){
+      var b = document.createElement('button');
+      b.className = 'chip schedChip' + (name === '기타' ? ' etcChip' : '');
+      b.dataset.sched = name;
+      b.innerHTML = '📁 ' + escapeHtml(name) + ' <i>' + scheds[name] + '</i>';
+      b.setAttribute('aria-pressed', String(S.sched === name));
+      b.addEventListener('click', function(){
+        S.sched = (S.sched === name ? 'all' : name);
+        buildSchedRow(); render();
+      });
+      row.appendChild(b);
+    });
+    if (schedLastMonth !== S.month){ schedLastMonth = S.month; row.scrollLeft = 0; }
+    wrap.classList.add('open');
+    wrap.setAttribute('aria-hidden', 'false');
+  }
+  buildMonthRow(); buildDayRow(); buildSchedRow();
 
   // ── tab handlers ────────────────────────────
   var tabs = document.querySelectorAll('.tabbar .tab');
   tabs.forEach(function(t){
     t.addEventListener('click', function(){
       S.type = t.dataset.type;
+      S.day = 'all'; S.sched = 'all';
       gcEvent('tab/' + t.dataset.type, GC_TABS[t.dataset.type] || (t.dataset.type + ' 탭'));
       tabs.forEach(function(x){ x.setAttribute('aria-selected', String(x === t)); });
-      buildMonthRow(); buildDayRow();
+      buildMonthRow(); buildDayRow(); buildSchedRow();
       render();
     });
   });
@@ -1366,6 +1430,7 @@ window.goatcounter = window.goatcounter || {};
     if (!typeMatch(it)) return false;
     if (S.month !== 'all' && it.k.monthKey !== S.month) return false;
     if (S.day !== 'all' && it.k.d !== S.day) return false;
+    if (isSchedTab() && S.sched !== 'all' && schedOf(it) !== S.sched) return false;
     if (S.favOnly && !isFav(it.id)) return false;
     if (S.q){
       var toks = S.q.split(/\s+/).filter(Boolean);
